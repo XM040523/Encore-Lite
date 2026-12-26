@@ -12,7 +12,7 @@ If either reviewer writes `REJECT`, the implementer fixes the issue and both rev
 |---|---|---|---|---|---|---|
 | CHG-001 | `ios15/tools/gap_report.py`, `ios15/tests/test_gap_report.py` | agent | APPROVE | APPROVE | R1: diff semantics/edge cases/atomic writes OK; R2: 33 tests OK py3.15/3.9, CLI/error paths OK | accepted |
 | CHG-002 | `ios15/tools/fetch_exports.sh`, `ios15/tools/dsc_exports.py`, `ios15/data/manifests/*.json` | agent | APPROVE (r2) | APPROVE (r2) | path traversal fixed; hashes/size/extract cleanup/atomic writes verified | accepted |
-| CHG-006 | `ios15/reports/15.4.1-to-16.6.1.md` | main | APPROVE (r1) | APPROVE (r1) | report wording fixed (.own semantics, per-library sums, TipKit public/private); re-review pending | re-review |
+| CHG-006 | `ios15/reports/15.4.1-to-16.6.1.md` | main | APPROVE (r2) | APPROVE (r2) | report wording fixed; numbers/dedup/TipKit verified | accepted |
 | CHG-007 | version gates + package metadata (EncoreInstaller/Store/Launch/Lite, control, preinst, Info.plist) | main | APPROVE (r2) | APPROVE (r2) | description/comment fixed; 7-file diff, clang/plutil/sh OK | accepted |
 | CHG-008 | thresholds 17→16 in patcher main.mm, Waiting.h, tests/waiting.py | main | APPROVE | APPROVE | waiting.py 22 cases OK; threshold semantics verified | accepted |
 | CHG-009 | minOS 16.0→15.0 in apple_platform.py, tweak/build.py, build_app.sh, build_observation.py, build_decrypt_helper.sh | main | APPROVE | APPROVE | control app minos 15.0; helper/patcher compile; test client stays 17.0 | accepted |
