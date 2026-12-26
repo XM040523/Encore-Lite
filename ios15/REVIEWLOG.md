@@ -14,4 +14,4 @@ If either reviewer writes `REJECT`, the implementer fixes the issue and both rev
 | CHG-002 | `ios15/tools/fetch_exports.sh`, manifests | pending | pending | pending | pending | pending |
 | CHG-003 | `ios15/AUDIT.md` | pending | pending | pending | pending | pending |
 | CHG-004 | `scripts/build_tbds.py`, `ios15/tests/test_build_tbds.py` | main | APPROVE | APPROVE | R1: parity byte-identical, 6/6 tests; R2: 6/6 tests, --help, py_compile; real-cache smoke NOT RUN | accepted |
-| CHG-005 | `ios15/tools/sync_upstream.sh` | main | REJECT (r1) | APPROVE (r1) | r1: 6 blocking findings; fixed; re-review pending | re-review |
+| CHG-005 | `ios15/tools/sync_upstream.sh` | main | APPROVE (r3) | APPROVE (r3) | R1: all blocking fixed, remote-tip lease + foreign guard; R2: simulations/push/conflict/lease OK | accepted |
