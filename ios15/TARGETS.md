@@ -5,7 +5,7 @@
 - Baseline for gap comparison: iOS 16.6.1 (20G81), the newest iOS 16 build for iPhone14,4
 - Toolchain: Theos + iPhoneOS 16.5 SDK, TARGET=iphone:clang:16.5:15.4 (smoke-tested: arm64e dylib minOS 15.4, rootless .deb)
 
-First validation apps (all present in upstream `tweak/tests/parity_macho.py` APPS):
+First validation apps (4 of 5 are present in upstream `tweak/tests/parity_macho.py` APPS; `ai.x.GrokApp` is not in that list):
 
 | App | Bundle ID | Store version | Min iOS | Notes |
 |---|---|---|---|---|
