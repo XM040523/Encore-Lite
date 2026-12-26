@@ -148,7 +148,7 @@ static void hookStore(void) {
 
 __attribute__((constructor)) static void start(void) {
     @autoreleasepool {
-        if (NSProcessInfo.processInfo.operatingSystemVersion.majorVersion != 16) return;
+        if (NSProcessInfo.processInfo.operatingSystemVersion.majorVersion != 15) return;
         hookInstaller();
         if (!strcmp(getprogname(), "appstored")) hookStore();
         os_log(OS_LOG_DEFAULT, "EncoreInstaller: loaded in %{public}s", getprogname());

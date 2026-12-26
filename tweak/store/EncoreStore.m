@@ -290,7 +290,7 @@ static void hookedLayout(UIView *self, SEL _cmd) {
 
 __attribute__((constructor)) static void start(void) {
     @autoreleasepool {
-        if (NSProcessInfo.processInfo.operatingSystemVersion.majorVersion != 16) return;
+        if (NSProcessInfo.processInfo.operatingSystemVersion.majorVersion != 15) return;
         Class offer = objc_getClass("_TtC8AppStore11OfferButton");
         if (!offer) { os_log(OS_LOG_DEFAULT, "EncoreStore: OfferButton class not found"); return; }
         buttons = [NSHashTable weakObjectsHashTable];

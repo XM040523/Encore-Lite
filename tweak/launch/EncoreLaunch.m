@@ -97,7 +97,7 @@ static void watchWithoutHooks(int pid, int looks) {
 
 __attribute__((constructor)) static void start(void) {
     @autoreleasepool {
-        if (NSProcessInfo.processInfo.operatingSystemVersion.majorVersion != 16) return;
+        if (NSProcessInfo.processInfo.operatingSystemVersion.majorVersion != 15) return;
         static int notices;
         notify_register_dispatch("dev.px86.encore-lite.no-hooks", &notices, dispatch_get_main_queue(), ^(int token) {
             uint64_t pid = 0;

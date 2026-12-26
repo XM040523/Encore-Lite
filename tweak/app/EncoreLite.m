@@ -106,8 +106,8 @@ static NSString *settle(NSMutableDictionary<NSString *, NSDate *> *asked) {
 // ---- App Store compatibility ------------------------------------------------
 
 static BOOL reportsNewer(void) { return access(kOffFile.fileSystemRepresentation, F_OK) != 0; }
-// EncoreStore, which shows GET*, works on iOS 16 only.
-static BOOL hasDecryptDay(void) { return NSProcessInfo.processInfo.operatingSystemVersion.majorVersion == 16; }
+// EncoreStore, which shows GET*, is enabled on iOS 15 on this branch (App Store classes not yet verified on 15.4.1).
+static BOOL hasDecryptDay(void) { return NSProcessInfo.processInfo.operatingSystemVersion.majorVersion == 15; }
 static BOOL decryptDayOn(void) { return !access(kDecryptDayOn.fileSystemRepresentation, F_OK); }
 // The other switches are on without their file; decrypt.day is on with it.
 static NSString *setSwitch(NSString *file, BOOL on) {
