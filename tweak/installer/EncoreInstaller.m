@@ -56,6 +56,10 @@ static BOOL leftBehind(id bundle) {
 }
 
 static void hookInstaller(void) {
+    // iOS 16 keeps these classes in InstalledContentLibrary; on iOS 15.4.1 MIBundle, MIExecutableBundle and
+    // MIPluginKitPluginBundle are defined in installd and in the installation helper service themselves (the processes this
+    // tweak loads into). MobileInstallation must not be loaded for them: the helper service and that framework both define
+    // MIBundleMetadata, MIFileManager and MIGlobalConfiguration, and loading it would register those classes a second time.
     dlopen("/System/Library/PrivateFrameworks/InstalledContentLibrary.framework/InstalledContentLibrary", RTLD_LAZY);
     Class bundle = objc_getClass("MIBundle");
     typedef NSError *__autoreleasing *Error;
@@ -80,10 +84,12 @@ static void hookInstaller(void) {
             return allow(((BOOL (*)(id, SEL, id, id, unsigned long long, Error))old)(self, s, minimum, os, required, error), self, os, error);
         });
     }
-    {   // Extension points that iOS 16 does not know.
+    {   // Extension points that iOS 16 does not know. iOS 16 uses MIExtensionKitBundle; iOS 15 uses MIPluginKitPluginBundle.
         SEL s = sel_registerName("validateBundleMetadataWithError:");
         __block IMP old = NULL;
-        old = hook(objc_getClass("MIExtensionKitBundle"), sel_getName(s), ^BOOL(id self, Error error) {
+        Class extension = objc_getClass("MIExtensionKitBundle");
+        if (!extension) extension = objc_getClass("MIPluginKitPluginBundle");
+        old = hook(extension, sel_getName(s), ^BOOL(id self, Error error) {
             return allow(((BOOL (*)(id, SEL, Error))old)(self, s, error), self, nil, error);
         });
     }
