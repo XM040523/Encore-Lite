@@ -564,7 +564,7 @@ static std::vector<App> installedApps() {
             NSDictionary *record = a.identifier.length ? recordOf(a.identifier) : nil;
             a.waits = a.identifier.length && marked(a.identifier, path);
             a.decrypted = a.waits || ([record[@"decrypted"] boolValue] && [path isEqual:record[@"path"]] && [a.version isEqual:record[@"version"]]);
-            if (a.identifier.length && a.executable.length && !a.decrypted && a.major >= 17 && a.major < 26 && conditionOf(a) == Foreign) a.decrypted = a.outside = true;
+            if (a.identifier.length && a.executable.length && !a.decrypted && a.major >= 16 && a.major < 26 && conditionOf(a) == Foreign) a.decrypted = a.outside = true;
             if (!a.name.length) a.name = n.stringByDeletingPathExtension;
             if (a.identifier.length && a.executable.length && ![a.identifier hasPrefix:@"com.apple."]) out.push_back(a);
         }
@@ -829,12 +829,12 @@ static void patchApp(const App &a, bool settle = false) {
     if (a.waits && encore_is_encrypted(readFile([a.path stringByAppendingPathComponent:a.executable]))) {    // the App Store's after all
         unlink(waitingMark(a.identifier).fileSystemRepresentation);
         App plain = a; plain.decrypted = plain.waits = false;
-        if (a.major >= 17) patchApp(plain, settle);
+        if (a.major >= 16) patchApp(plain, settle);
         return;
     }
-    const bool signOnly = a.major < 17;
-    if (signOnly && !a.decrypted) fail(@"%@ supports iOS 16 already", a.name);
-    if (a.major >= 26) fail(@"%@ needs iOS %@: iOS 16 cannot open its encryption", a.name, a.minimum);
+    const bool signOnly = a.major < 16;
+    if (signOnly && !a.decrypted) fail(@"%@ supports iOS 15 already", a.name);
+    if (a.major >= 26) fail(@"%@ needs iOS %@: iOS 15 cannot open its encryption", a.name, a.minimum);
     switch (conditionOf(a)) {
     case Patched: {
         NSDictionary *record = recordOf(a.identifier);
@@ -957,7 +957,7 @@ static void restoreApp(NSString *identifier) {
     if (!record) fail(@"no App Store files kept for %@", identifier);
     App a = findApp(identifier);
     if (!describes(record, a)) { remove(recordFolder(identifier)); fail(@"%@ was reinstalled or updated since; nothing to restore", a.name); }
-    if (a.decrypted && a.major < 17) fail(@"%@ was only signed again, and does not open without that", a.name);
+    if (a.decrypted && a.major < 16) fail(@"%@ was only signed again, and does not open without that", a.name);
     if (record[@"discarded"]) fail(@"the App Store files of %@ were deleted: get it from the App Store again", a.name);
     Working working(a, @"Restoring");
     stopApp(a);
@@ -1044,7 +1044,7 @@ static void report() {
     NSDictionary *failures = [NSDictionary dictionaryWithContentsOfFile:statePath(@"failures.plist")];
     NSMutableArray *out = [NSMutableArray array];
     for (auto &a : installedApps()) @autoreleasepool {
-        if ((a.major < 17 && !a.decrypted) || access(a.path.fileSystemRepresentation, F_OK)) continue;
+        if ((a.major < 16 && !a.decrypted) || access(a.path.fileSystemRepresentation, F_OK)) continue;
         NSDictionary *record = recordOf(a.identifier), *failure = failures[a.identifier];
         const bool ours = record && describes(record, a);
         const Condition c = conditionOf(a); NSString *state = @"unreadable";
@@ -1281,7 +1281,7 @@ static bool automaticPass() {
     // New apps first: those patched by an older version work already.
     std::vector<std::pair<App, bool>> todo;
     auto stopped = [&](const App &a) { return [failures[a.identifier][@"reason"] isEqual:kStopped]; };       // last: it may happen again
-    for (bool update : {false, true}) for (bool late : {false, true}) for (auto &a : apps) if (stopped(a) == late && (a.major >= 17 || (a.decrypted && !update)) && a.major < 26 && ![skipped containsObject:a.identifier]) todo.push_back({a, update});
+    for (bool update : {false, true}) for (bool late : {false, true}) for (auto &a : apps) if (stopped(a) == late && (a.major >= 16 || (a.decrypted && !update)) && a.major < 26 && ![skipped containsObject:a.identifier]) todo.push_back({a, update});
     bool chosen = false;
     for (auto &[a, update] : todo) @autoreleasepool {
         if (serveRequests()) {              // somebody waits for those: not only after all the others
@@ -1387,7 +1387,7 @@ int main(int argc, char **argv) {
         try {
             if ([command isEqual:@"list"]) {
                 for (auto &a : installedApps()) {
-                    if (a.major < 17) continue;
+                    if (a.major < 16) continue;
                     Condition c = conditionOf(a);
                     say(@"%-28s %-38s iOS %-6s %s", a.name.UTF8String, a.identifier.UTF8String, a.minimum.UTF8String,
                         a.major >= 26 ? "cannot run" : c == Store ? "not patched" : c == Patched ? (recordOf(a.identifier) ? "patched" : "patched elsewhere") : "changed by something else");

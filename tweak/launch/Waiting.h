@@ -57,5 +57,5 @@ static BOOL encoreWaits(NSString *app, NSString *state, NSString *marks) {
     // The mark names the copy that is being replaced, if there is one.
     NSString *replaced = [NSString stringWithContentsOfFile:[marks stringByAppendingPathComponent:identifier] encoding:NSUTF8StringEncoding error:nil];
     if (!encrypted && replaced && ![plain(replaced) isEqual:plain(app)]) return YES;
-    return encrypted && minimum.intValue >= 17;
+    return encrypted && minimum.intValue >= 16;
 }
