@@ -1,0 +1,220 @@
+{
+ "absent_reexport_targets": [],
+ "arch": "arm64e",
+ "buildid": "20G81",
+ "cache": {
+  "files": [
+   {
+    "bytes": 393216,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e"
+   },
+   {
+    "bytes": 114950144,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.01"
+   },
+   {
+    "bytes": 98304,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.02"
+   },
+   {
+    "bytes": 96550912,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.03"
+   },
+   {
+    "bytes": 212992,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.04"
+   },
+   {
+    "bytes": 115654656,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.05"
+   },
+   {
+    "bytes": 393216,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.06"
+   },
+   {
+    "bytes": 104120320,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.07"
+   },
+   {
+    "bytes": 311296,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.08"
+   },
+   {
+    "bytes": 115326976,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.09"
+   },
+   {
+    "bytes": 425984,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.10"
+   },
+   {
+    "bytes": 108199936,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.11"
+   },
+   {
+    "bytes": 507904,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.12"
+   },
+   {
+    "bytes": 115294208,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.13"
+   },
+   {
+    "bytes": 425984,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.14"
+   },
+   {
+    "bytes": 115884032,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.15"
+   },
+   {
+    "bytes": 524288,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.16"
+   },
+   {
+    "bytes": 115179520,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.17"
+   },
+   {
+    "bytes": 540672,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.18"
+   },
+   {
+    "bytes": 111345664,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.19"
+   },
+   {
+    "bytes": 442368,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.20"
+   },
+   {
+    "bytes": 115064832,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.21"
+   },
+   {
+    "bytes": 475136,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.22"
+   },
+   {
+    "bytes": 114802688,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.23"
+   },
+   {
+    "bytes": 573440,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.24"
+   },
+   {
+    "bytes": 91439104,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.25"
+   },
+   {
+    "bytes": 491520,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.26"
+   },
+   {
+    "bytes": 183074816,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.27.dylddata"
+   },
+   {
+    "bytes": 19857408,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.28.dyldlinkedit"
+   },
+   {
+    "bytes": 115671040,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.29"
+   },
+   {
+    "bytes": 458752,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.30"
+   },
+   {
+    "bytes": 113180672,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.31"
+   },
+   {
+    "bytes": 573440,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.32"
+   },
+   {
+    "bytes": 115539968,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.33"
+   },
+   {
+    "bytes": 753664,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.34"
+   },
+   {
+    "bytes": 115671040,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.35"
+   },
+   {
+    "bytes": 868352,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.36"
+   },
+   {
+    "bytes": 115638272,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.37"
+   },
+   {
+    "bytes": 589824,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.38"
+   },
+   {
+    "bytes": 115146752,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.39"
+   },
+   {
+    "bytes": 688128,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.40"
+   },
+   {
+    "bytes": 110231552,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.41"
+   },
+   {
+    "bytes": 770048,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.42"
+   },
+   {
+    "bytes": 105709568,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.43.dylddata"
+   },
+   {
+    "bytes": 335511552,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e.44.dyldlinkedit"
+   }
+  ],
+  "header_image_count": 2725,
+  "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1/20G81__iPhone14,4/dyld_shared_cache_arm64e",
+  "uuid": "6e0de30c-8714-3232-888f-77bccfa75578"
+ },
+ "cache_dir": "/Volumes/DATA/ZCode/cache/ipsw/dyld/16.6.1",
+ "command": "ios15/tools/fetch_exports.sh --version 16.6.1 --url https://updates.cdn-apple.com/2023SummerFCS/fullrestores/042-44714/82142DF1-6B80-4072-978D-4E097B16BD8D/iPhone14\\,4_16.6.1_20G81_Restore.ipsw --out /Volumes/DATA/ZCode/cache/ipsw ",
+ "counts_note": "total_symbol_count sums the .symbols lists, so a re-exported symbol counts once per library that provides it; total_own_symbol_count sums the .own.symbols lists.",
+ "device": "iPhone14,4",
+ "distinct_own_symbol_count": 1680883,
+ "duration_seconds": 4.3,
+ "failed_libraries": [],
+ "generated_at": "2026-12-26T03:59:23Z",
+ "generator": {
+  "dsc_exports_py_sha256": "a2ccb7e1335232ab679be3c474fb9270a6fed48f87af4d92f9310ce112dc9338",
+  "dsc_py": "/Users/bxj/.zcode/workspace/encore-ios15/Encore-Lite/scripts/modern/relink27/dsc.py",
+  "dsc_py_sha256": "74b493fa73577f6a8ef66de7b5da936e88f03934c74706af4737fded87b88e19",
+  "numpy": "2.5.5",
+  "python": "3.15.2",
+  "repo_commit": "4cec570894d9e814e6e11024d561e07c5be32c94"
+ },
+ "ipsw_path": "/Volumes/DATA/ZCode/cache/ipsw/ipsws/iPhone14,4_16.6.1_20G81_Restore.ipsw",
+ "ipsw_sha1": "1bc782efec284b5876f7484fa1a025070761b720",
+ "ipsw_sha256": "128964d985291a63111cc7ee72cea7355e8793b2b9e8b8f2f8944874be7c7fcd",
+ "ipsw_size_bytes": 6755700733,
+ "ipsw_url": "https://updates.cdn-apple.com/2023SummerFCS/fullrestores/042-44714/82142DF1-6B80-4072-978D-4E097B16BD8D/iPhone14,4_16.6.1_20G81_Restore.ipsw",
+ "libraries_with_symbols": 2676,
+ "library_count": 2725,
+ "releasedate": "2023-09-07T18:00:00Z",
+ "repo_commit": "4cec570894d9e814e6e11024d561e07c5be32c94",
+ "total_own_symbol_count": 1726417,
+ "total_symbol_count": 1882088,
+ "version": "16.6.1"
+}

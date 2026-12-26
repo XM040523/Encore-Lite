@@ -1,0 +1,48 @@
+{
+ "absent_reexport_targets": [],
+ "arch": "arm64e",
+ "buildid": "19G82",
+ "cache": {
+  "files": [
+   {
+    "bytes": 1515077632,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/15.6.1/19G82__iPhone14,4/dyld_shared_cache_arm64e"
+   },
+   {
+    "bytes": 851116032,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/15.6.1/19G82__iPhone14,4/dyld_shared_cache_arm64e.1"
+   }
+  ],
+  "header_image_count": 2427,
+  "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/15.6.1/19G82__iPhone14,4/dyld_shared_cache_arm64e",
+  "uuid": "d6ada1aa-0a4c-3f4a-8b75-2d45fa83ee3b"
+ },
+ "cache_dir": "/Volumes/DATA/ZCode/cache/ipsw/dyld/15.6.1",
+ "command": "ios15/tools/fetch_exports.sh --version 15.6.1 --url https://updates.cdn-apple.com/2022SummerFCS/fullrestores/012-52747/C3BCF7F5-EE6F-488E-9842-7C4E2EB9DAB9/iPhone14\\,4_15.6.1_19G82_Restore.ipsw --out /Volumes/DATA/ZCode/cache/ipsw ",
+ "counts_note": "total_symbol_count sums the .symbols lists, so a re-exported symbol counts once per library that provides it; total_own_symbol_count sums the .own.symbols lists.",
+ "device": "iPhone14,4",
+ "distinct_own_symbol_count": 1387012,
+ "duration_seconds": 3.8,
+ "failed_libraries": [],
+ "generated_at": "2026-12-26T03:59:21Z",
+ "generator": {
+  "dsc_exports_py_sha256": "a2ccb7e1335232ab679be3c474fb9270a6fed48f87af4d92f9310ce112dc9338",
+  "dsc_py": "/Users/bxj/.zcode/workspace/encore-ios15/Encore-Lite/scripts/modern/relink27/dsc.py",
+  "dsc_py_sha256": "74b493fa73577f6a8ef66de7b5da936e88f03934c74706af4737fded87b88e19",
+  "numpy": "2.5.5",
+  "python": "3.15.2",
+  "repo_commit": "4cec570894d9e814e6e11024d561e07c5be32c94"
+ },
+ "ipsw_path": "/Volumes/DATA/ZCode/cache/ipsw/ipsws/iPhone14,4_15.6.1_19G82_Restore.ipsw",
+ "ipsw_sha1": "5c802126a058d72bf661ccb210f133d859f6d2ad",
+ "ipsw_sha256": "0c4ee058fb5d80f705c14f49f046a36ca858e00163dd9dc2d225c2bc62909d92",
+ "ipsw_size_bytes": 6483381892,
+ "ipsw_url": "https://updates.cdn-apple.com/2022SummerFCS/fullrestores/012-52747/C3BCF7F5-EE6F-488E-9842-7C4E2EB9DAB9/iPhone14,4_15.6.1_19G82_Restore.ipsw",
+ "libraries_with_symbols": 2377,
+ "library_count": 2427,
+ "releasedate": "2022-08-17T19:57:31Z",
+ "repo_commit": "4cec570894d9e814e6e11024d561e07c5be32c94",
+ "total_own_symbol_count": 1422282,
+ "total_symbol_count": 1519984,
+ "version": "15.6.1"
+}

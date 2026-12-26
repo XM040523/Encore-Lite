@@ -1,0 +1,48 @@
+{
+ "absent_reexport_targets": [],
+ "arch": "arm64e",
+ "buildid": "19E258",
+ "cache": {
+  "files": [
+   {
+    "bytes": 1515290624,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/15.4.1/19E258__iPhone14,4/dyld_shared_cache_arm64e"
+   },
+   {
+    "bytes": 846299136,
+    "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/15.4.1/19E258__iPhone14,4/dyld_shared_cache_arm64e.1"
+   }
+  ],
+  "header_image_count": 2429,
+  "path": "/Volumes/DATA/ZCode/cache/ipsw/dyld/15.4.1/19E258__iPhone14,4/dyld_shared_cache_arm64e",
+  "uuid": "c28a9bec-b52c-3104-b927-a01a0b6c665e"
+ },
+ "cache_dir": "/Volumes/DATA/ZCode/cache/ipsw/dyld/15.4.1",
+ "command": "ios15/tools/fetch_exports.sh --version 15.4.1 --url https://updates.cdn-apple.com/2022FCSWinter/fullrestores/002-80730/ACB22B25-BE17-4624-8D84-42F092F041DF/iPhone14\\,4_15.4.1_19E258_Restore.ipsw --out /Volumes/DATA/ZCode/cache/ipsw ",
+ "counts_note": "total_symbol_count sums the .symbols lists, so a re-exported symbol counts once per library that provides it; total_own_symbol_count sums the .own.symbols lists.",
+ "device": "iPhone14,4",
+ "distinct_own_symbol_count": 1383740,
+ "duration_seconds": 3.8,
+ "failed_libraries": [],
+ "generated_at": "2026-12-26T03:59:21Z",
+ "generator": {
+  "dsc_exports_py_sha256": "a2ccb7e1335232ab679be3c474fb9270a6fed48f87af4d92f9310ce112dc9338",
+  "dsc_py": "/Users/bxj/.zcode/workspace/encore-ios15/Encore-Lite/scripts/modern/relink27/dsc.py",
+  "dsc_py_sha256": "74b493fa73577f6a8ef66de7b5da936e88f03934c74706af4737fded87b88e19",
+  "numpy": "2.5.5",
+  "python": "3.15.2",
+  "repo_commit": "4cec570894d9e814e6e11024d561e07c5be32c94"
+ },
+ "ipsw_path": "/Volumes/DATA/ZCode/cache/ipsw/ipsws/iPhone14,4_15.4.1_19E258_Restore.ipsw",
+ "ipsw_sha1": "9678cbffcbb27fa852fadf12d55c4d9cba969812",
+ "ipsw_sha256": "d3efaba084cd33d4b14febae412b33c49f5b0f7efddb6ff4648b234dda638580",
+ "ipsw_size_bytes": 6469342780,
+ "ipsw_url": "https://updates.cdn-apple.com/2022FCSWinter/fullrestores/002-80730/ACB22B25-BE17-4624-8D84-42F092F041DF/iPhone14,4_15.4.1_19E258_Restore.ipsw",
+ "libraries_with_symbols": 2379,
+ "library_count": 2429,
+ "releasedate": "2022-03-31T16:45:54Z",
+ "repo_commit": "4cec570894d9e814e6e11024d561e07c5be32c94",
+ "total_own_symbol_count": 1418735,
+ "total_symbol_count": 1516264,
+ "version": "15.4.1"
+}
