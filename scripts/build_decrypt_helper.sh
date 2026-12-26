@@ -12,12 +12,12 @@ trap 'rm -rf "$tmp"' EXIT
 objs=()
 for f in "$SRC"/*.c; do
   o="$tmp/$(basename "${f%.c}").o"
-  clang -target arm64-apple-ios16.0 -mcpu=apple-a9 -isysroot "$SDK" \
+  clang -target arm64-apple-ios15.0 -mcpu=apple-a9 -isysroot "$SDK" \
     -Wno-incompatible-sysroot -O2 -Wno-deprecated-declarations -Wno-unused-function \
     -c "$f" -o "$o"
   objs+=("$o")
 done
-xcrun ld -arch arm64 -platform_version ios 16.0 16.0 -o "$OUT/ipadecrypt-helper-arm64" \
+xcrun ld -arch arm64 -platform_version ios 15.0 15.0 -o "$OUT/ipadecrypt-helper-arm64" \
   "${objs[@]}" "$TBDS/libSystem.B.dylib.tbd" "$TBDS/libz.1.dylib.tbd"
 ldid -S"$SRC/entitlements.plist" "$OUT/ipadecrypt-helper-arm64"
 chmod 755 "$OUT/ipadecrypt-helper-arm64"

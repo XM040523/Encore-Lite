@@ -37,10 +37,10 @@ def build(work):
     symbols = work / 'exports.txt'
     symbols.write_text(''.join(name + '\n' for name in names))
     obj = work / 'anchor.o'
-    run('clang', '-target', 'arm64-apple-ios16.0', '-O2', '-nostdinc', '-c',
+    run('clang', '-target', 'arm64-apple-ios15.0', '-O2', '-nostdinc', '-c',
         ROOT / 'shims/observation/Anchor.c', '-o', obj)
     lib = work / OVERLAY
-    run('xcrun', 'ld', '-dylib', '-arch', 'arm64', '-platform_version', 'ios', '16.0', '16.0',
+    run('xcrun', 'ld', '-dylib', '-arch', 'arm64', '-platform_version', 'ios', '15.0', '15.0',
         '-install_name', PROVIDER, '-compatibility_version', '1.0', '-current_version', '1.0',
         '-reexported_symbols_list', symbols, obj, shared, SDK / 'libSystem.B.dylib.tbd', '-o', lib)
     test = work / 'tracking'

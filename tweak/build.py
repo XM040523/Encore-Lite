@@ -46,7 +46,7 @@ def run(*args):
 
 
 def device(sources, name, *flags, entitlements=None, architectures=('arm64',)):
-    """Compile for the phone with the Mac SDK's Catalyst side, then mark the result as iOS 16.
+    """Compile for the phone with the Mac SDK's Catalyst side, then mark the result as iOS 15.
 
     A program for apps is arm64 on every chip, as the apps are. What goes into iOS's own programs has to be arm64e too, which they are
     from the A12 on."""
@@ -56,7 +56,7 @@ def device(sources, name, *flags, entitlements=None, architectures=('arm64',)):
     parts = []
     for architecture in architectures:
         part = out.with_name(out.name + '.' + architecture)
-        run('clang++' if any(str(s).endswith(('.cpp', '.mm')) for s in sources) else 'clang', '-target', architecture + '-apple-ios16.0-macabi',
+        run('clang++' if any(str(s).endswith(('.cpp', '.mm')) for s in sources) else 'clang', '-target', architecture + '-apple-ios15.0-macabi',
             '-isysroot', sdk, '-mcpu=' + {'arm64': 'apple-a9', 'arm64e': 'apple-a12'}[architecture], '-fobjc-arc', *sources, *FLAGS, *flags, '-o', part)
         target_platform(part, device=True)
         run('strip', '-x', part)
