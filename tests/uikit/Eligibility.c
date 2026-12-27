@@ -31,26 +31,29 @@ int main(void) {
     assert(!encore_extension_framework(widget, BASE "Demo.app/Frameworks/Views.framework/Views/sub"));
     assert(!encore_extension_framework(widget, "/System/Library/Frameworks/WidgetKit.framework/WidgetKit"));
     assert(!encore_extension_framework(BASE "Demo.app/Demo", BASE "Demo.app/Frameworks/Views.framework/Views"));
-    const char *invalid[] = {NULL, "", "16.0", "16.7.16", "17beta", "-18", "17.", "17..1",
+    // iOS 15 port: activates only on iOS 15 for non-Apple apps whose MinimumOSVersion major is >= 16.
+    const char *invalid[] = {NULL, "", "15.0", "15.7.7", "15.9", "14.9", "17beta", "-18", "17.", "17..1",
                              "0.17", " 18", "17.1.2.3", "18.0.", "65536", "27.0beta",
                              "17.256", "18.0.257", "000000017", "17.00000"};
     for (unsigned i = 0; i < sizeof invalid / sizeof *invalid; ++i)
-        assert(!encore_eligible(16, "org.example.demo", "APPL", invalid[i]));
-    assert(encore_eligible(16, "org.example.demo", "APPL", "17"));
-    assert(encore_eligible(16, "org.example.demo", "APPL", "18.2"));
-    assert(encore_eligible(16, "org.example.demo", "APPL", "26.1.4"));
-    assert(!encore_eligible(16, "com.apple.TestFlight", "APPL", "18"));
-    assert(encore_eligible(16, "com.openai.chat", "APPL", "18"));
-    assert(!encore_eligible(16, "org.example.demo", "XPC!", "17.0"));
-    assert(!encore_eligible(17, "org.example.demo", "APPL", "18.2"));
-    assert(!encore_eligible(15, "org.example.demo", "APPL", "18.2"));
-    assert(!encore_eligible(16, NULL, "APPL", "18.2"));
-    assert(!encore_eligible(16, "", "APPL", "18.2"));
-    assert(!encore_eligible(16, "org.example.demo", NULL, "18.2"));
-    assert(encore_eligible(16, "COM.OpenAI.Chat", "APPL", "18"));
-    assert(!encore_eligible(16, "CoM.ApPlE.Example", "APPL", "18"));
-    assert(!encore_eligible(16, "org..example", "APPL", "18"));
-    assert(!encore_eligible(16, "org.example/", "APPL", "18"));
-    assert(!encore_eligible(16, "org.example.", "APPL", "18"));
+        assert(!encore_eligible(15, "org.example.demo", "APPL", invalid[i]));
+    assert(encore_eligible(15, "org.example.demo", "APPL", "16"));
+    assert(encore_eligible(15, "org.example.demo", "APPL", "16.0"));
+    assert(encore_eligible(15, "org.example.demo", "APPL", "17"));
+    assert(encore_eligible(15, "org.example.demo", "APPL", "18.2"));
+    assert(encore_eligible(15, "org.example.demo", "APPL", "26.1.4"));
+    assert(!encore_eligible(15, "com.apple.TestFlight", "APPL", "18"));
+    assert(encore_eligible(15, "com.openai.chat", "APPL", "18"));
+    assert(!encore_eligible(15, "org.example.demo", "XPC!", "17.0"));
+    assert(!encore_eligible(16, "org.example.demo", "APPL", "18.2"));
+    assert(!encore_eligible(14, "org.example.demo", "APPL", "18.2"));
+    assert(!encore_eligible(15, NULL, "APPL", "18.2"));
+    assert(!encore_eligible(15, "", "APPL", "18.2"));
+    assert(!encore_eligible(15, "org.example.demo", NULL, "18.2"));
+    assert(encore_eligible(15, "COM.OpenAI.Chat", "APPL", "18"));
+    assert(!encore_eligible(15, "CoM.ApPlE.Example", "APPL", "18"));
+    assert(!encore_eligible(15, "org..example", "APPL", "18"));
+    assert(!encore_eligible(15, "org.example/", "APPL", "18"));
+    assert(!encore_eligible(15, "org.example.", "APPL", "18"));
     puts("Eligibility tests passed");
 }

@@ -18,7 +18,7 @@ static bool encore_newer_target(const char *version) {
             if (n > (part ? 255 : 65535)) return false;
         } while (*version >= '0' && *version <= '9');
         if (!part) major = n;
-        if (!*version) return major >= 17;
+        if (!*version) return major >= 16;
         if (*version++ != '.') return false;
     }
 }
@@ -30,7 +30,7 @@ static bool encore_eligible(int os, const char *identifier, const char *type,
         if (*p == '.' && !p[1]) return false;
         if (!strchr("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ.-", *p)) return false;
     }
-    return os == 16 && type && !strcmp(type, "APPL") &&
+    return os == 15 && type && !strcmp(type, "APPL") &&
            strncasecmp(identifier, "com.apple.", 10) &&
            encore_newer_target(minimum);
 }

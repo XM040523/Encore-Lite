@@ -11,7 +11,7 @@ on the jailbroken phone. Workflow:
   2. Push/run the vendored on-device FairPlay decrypt helper and pull the
      decrypted IPA back to the Mac (work dir under local/rewrite/<id>/).
   3. Probe every Mach-O in the installed bundle with diagnostics/ios-imports
-     on iOS 16 to find unresolved imports and symbols present only in Swift
+     on iOS 15 to find unresolved imports and symbols present only in Swift
      overlays.
   4. Rewrite each Mach-O with scripts/rewrite_app.py: add LC_LOAD_DYLIB for the
      shared compat library, redirect missing imports, weak-link what has no
@@ -137,7 +137,7 @@ def main():
     ap.add_argument('--phone', type=Path, default=PHONE)
     ap.add_argument('--extra-dylib', action='append', default=[],
                     help='extra install path loaded by the main executable (diagnostics)')
-    ap.add_argument('--force', action='store_true', help='process even if MinimumOSVersion <= 16')
+    ap.add_argument('--force', action='store_true', help='process even if MinimumOSVersion <= 15')
     ap.add_argument('--reuse-decrypted', action='store_true',
                     help='reuse the decrypted bundle from a previous run instead of decrypting again '
                          '(use after changing only the compat library or rewriter)')
@@ -167,8 +167,8 @@ def main():
     if args.bundle_id and bundle_id != args.bundle_id:
         raise SystemExit(f'bundle id mismatch: device {bundle_id} != {args.bundle_id}')
     major = int(minos.split('.', 1)[0]) if minos[:1].isdigit() else 0
-    if major and major <= 16 and not args.force:
-        print(f'{bundle_id}: MinimumOSVersion {minos} already supports iOS 16; skipping (use --force to override)')
+    if major and major <= 15 and not args.force:
+        print(f'{bundle_id}: MinimumOSVersion {minos} already supports iOS 15; skipping (use --force to override)')
         return 0
     print(f'Target: {bundle_id} {info.get("CFBundleShortVersionString", "?")} '
           f'(minimum iOS {minos or "?"}) at {app}', flush=True)
@@ -190,7 +190,7 @@ def main():
     push_file(probe, remote_probe)
     checker = ROOT / 'build/diagnostics/symbol-check'
     if not checker.is_file():
-        subprocess.run(['bash', '-c', f'clang -target arm64-apple-ios16.0 -isysroot $(xcrun --show-sdk-path) -O1 -o {checker} {ROOT}/diagnostics/symbol-check.c && codesign -f -s - {checker}'], check=True)
+        subprocess.run(['bash', '-c', f'clang -target arm64-apple-ios15.0 -isysroot $(xcrun --show-sdk-path) -O1 -Wno-incompatible-sysroot -o {checker} {ROOT}/diagnostics/symbol-check.c && codesign -f -s - {checker}'], check=True)
     push_file(checker, '/usr/local/bin/encore-symbol-check')
     print('Tools synced to phone', flush=True)
 
@@ -233,7 +233,7 @@ def main():
     macho_rels.sort()
     if not macho_rels:
         raise SystemExit('no thin arm64 Mach-O found in decoded bundle')
-    print(f'Probing {len(macho_rels)} Mach-O images on iOS 16 ...', flush=True)
+    print(f'Probing {len(macho_rels)} Mach-O images on iOS 15 ...', flush=True)
 
     # 2. Probe original installed binaries on the phone (metadata only) before touching them.
     probe_script = (

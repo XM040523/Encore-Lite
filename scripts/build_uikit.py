@@ -127,7 +127,7 @@ def build(probes):
         run('clang', '-Wall', '-Werror', TESTS / 'Registration.m', '-lobjc', '-o', work / 'test-registration')
         run(work / 'test-registration')
         plugin = work / (NAME + '.dylib')
-        compile_ios(SOURCE / (NAME + '.m'), plugin, '16.0',
+        compile_ios(SOURCE / (NAME + '.m'), plugin, '15.0',
                     ['-dynamiclib', '-install_name', '@rpath/' + plugin.name])
         sign(plugin)
         config = NAME + '.plist'
