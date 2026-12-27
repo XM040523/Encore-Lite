@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = ROOT / 'build/sdk'
@@ -52,16 +53,32 @@ def public_api(sdk, module):
 SHARED = '/usr/lib/EncoreApps16.dylib'
 
 
+def old_system(old, module):
+    """Swift names the old system declares for a module.
+
+    A module the old system does not have at all (AppIntents on iOS 15) has no declaration there. Its names that the new
+    SDK declares in it are then routed to the library; the note goes to stderr (stdout is the list of counts). Missing
+    declarations only count as a system that lacks the module when `old` is a declaration folder at all: one with no
+    libswiftCore declaration, or with the module's image in its _cache_images.txt, is refused as misconfigured."""
+    declaration = old / (Path(path_for(module)).name + '.tbd')
+    if declaration.is_file():
+        return names(declaration)
+    if not (old / 'libswiftCore.dylib.tbd').is_file():
+        raise SystemExit('%s is not a folder of declarations of an old system (no libswiftCore.dylib.tbd)' % old)
+    images = old / '_cache_images.txt'
+    if images.is_file() and path_for(module) in images.read_text().split():
+        raise SystemExit('%s lists %s in _cache_images.txt but has no declaration for it' % (old, path_for(module)))
+    print(f'{module}: the old system has no declaration, its names that the SDK declares are routed', file=sys.stderr)
+    return set()
+
+
 def provider_map(sdk, old, library):
     subprocess.run(['codesign', '--verify', '--strict', library], check=True)
     exports = set(subprocess.check_output(['nm', '-gjU', library], text=True).splitlines())
     exports = {s for s in exports if s.startswith('_$s') or s in RUNTIME}
     result = {}
     for module in MODULES:
-        declaration = old / (Path(path_for(module)).name + '.tbd')
-        if not declaration.is_file():
-            raise ValueError(f'Missing declaration {declaration}')
-        system = names(declaration)
+        system = old_system(old, module)
         available = public_api(sdk, module)
         if module == 'SwiftUI':
             available |= public_api(sdk, 'SwiftUICore')

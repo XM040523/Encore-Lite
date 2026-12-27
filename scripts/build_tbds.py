@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate TAPI .tbd export stubs for the frameworks and Swift overlays in a dyld shared cache.
+"""Generate TAPI .tbd export stubs for the frameworks, the Swift overlays and the dylibs in /usr/lib of a dyld shared cache.
 
   build_tbds.py --cache PATH --out DIR [--arch arm64-ios] [--force]
 
@@ -7,6 +7,10 @@ Generalized from build_ios16_tbds.py: cache and output are arguments, so the sam
 builds the iOS 15, 16, 17, or 18 stub set for a port. rewrite_app treats a library without
 a stub as unknown: a symbol the target OS lacks there is neither redirected to the overlay
 that exports it nor given a stand-in. Existing stubs are never overwritten unless --force.
+
+The dylibs directly in /usr/lib (libSystem, libobjc, libz, ...) are included as well: where
+the original folder started from the stubs of an older SDK, a port's folder has the cache
+alone, and scripts/build_decrypt_helper.sh links against libSystem and libz stubs.
 """
 import argparse
 import sys
@@ -34,6 +38,8 @@ def exports(cache, path, seen=None):
 def wanted(path):
     if path.startswith('/usr/lib/swift/'):
         return True
+    if path.startswith('/usr/lib/') and path.count('/') == 3:      # /usr/lib/libSystem.B.dylib, not a subfolder of it
+        return path.endswith('.dylib')
     parts = path.split('/')
     return (path.startswith(('/System/Library/Frameworks/', '/System/Library/PrivateFrameworks/'))
             and len(parts) >= 3 and parts[-2] == parts[-1] + '.framework')

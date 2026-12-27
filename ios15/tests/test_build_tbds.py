@@ -50,8 +50,14 @@ class WantedTests(unittest.TestCase):
         self.assertTrue(self.mod.wanted('/System/Library/PrivateFrameworks/Foo.framework/Foo'))
         self.assertTrue(self.mod.wanted('/usr/lib/swift/libswiftCore.dylib'))
 
-    def test_other_dylibs_are_not_wanted(self):
-        self.assertFalse(self.mod.wanted('/usr/lib/libobjc.A.dylib'))
+    def test_dylibs_directly_in_usr_lib_are_wanted(self):
+        self.assertTrue(self.mod.wanted('/usr/lib/libSystem.B.dylib'))
+        self.assertTrue(self.mod.wanted('/usr/lib/libobjc.A.dylib'))
+        self.assertTrue(self.mod.wanted('/usr/lib/libz.1.dylib'))
+
+    def test_other_binaries_are_not_wanted(self):
+        self.assertFalse(self.mod.wanted('/usr/lib/xpc/com.apple.xpcd'))
+        self.assertFalse(self.mod.wanted('/usr/lib/libplistutil'))      # a program, not a dylib
         self.assertFalse(self.mod.wanted('/System/Library/Frameworks/UIKit.framework/PlugIns/X.appex/X'))
 
 
@@ -84,7 +90,7 @@ class WriteTbdsTests(unittest.TestCase):
     def test_writes_tbd_and_skips_existing_unless_forced(self):
         cache = FakeCache({
             '/System/Library/Frameworks/UIKit.framework/UIKit': FakeImage({'UIThing'}),
-            '/usr/lib/libobjc.A.dylib': FakeImage({'objc_thing'}),
+            '/System/Library/Frameworks/UIKit.framework/PlugIns/X.appex/X': FakeImage({'x_thing'}),
         })
         with tempfile.TemporaryDirectory() as td:
             out = Path(td)
@@ -95,7 +101,7 @@ class WriteTbdsTests(unittest.TestCase):
             self.assertIn("targets: [ arm64-ios ]", text)
             self.assertIn("install-name: '/System/Library/Frameworks/UIKit.framework/UIKit'", text)
             self.assertIn("'UIThing'", text)
-            self.assertFalse((out / 'libobjc.A.dylib.tbd').exists())
+            self.assertFalse((out / 'X.tbd').exists())
 
             written, skipped = self.mod.write_tbds(cache, out)
             self.assertEqual((written, skipped), (0, 1))
