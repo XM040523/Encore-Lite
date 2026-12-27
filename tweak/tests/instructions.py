@@ -30,7 +30,7 @@ def check(path):
 
 def shipped():
     build = ROOT / 'build'
-    return [build / p for p in ('mobile/EncoreApps16.dylib', 'observation/libswiftObservation.dylib', 'synchronization/libswiftSynchronization.dylib',
+    return [build / p for p in ('mobile/EncoreApps16.dylib', 'lib15/libEncore15.dylib', 'observation/libswiftObservation.dylib', 'synchronization/libswiftSynchronization.dylib',
                                 'swift-darwin/libswift_errno.dylib', 'swift-darwin/libswift_stdio.dylib', 'swift-signal/libswift_signal.dylib',
                                 'image-playground/ImagePlayground', 'contacts/ContactProvider', 'decrypt/ipadecrypt-helper-arm64',
                                 'widget-memory/encore-widget-memory', 'uikit/EncoreUIKit16.dylib')] + sorted((build / 'tweak/device').glob('**/*'))

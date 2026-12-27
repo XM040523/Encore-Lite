@@ -236,7 +236,8 @@ static void notify(NSString *identifier, NSString *title, NSString *body) {
 
 // The libraries of this package that take the place of system ones, by install name.
 static const char *const kProvided[] = {
-    "/usr/lib/EncoreApps16.dylib", "/usr/lib/swift/libswiftObservation.dylib", "/usr/lib/swift/libswiftSynchronization.dylib",
+    "/usr/lib/EncoreApps16.dylib", "/usr/lib/libEncore15.dylib",
+    "/usr/lib/swift/libswiftObservation.dylib", "/usr/lib/swift/libswiftSynchronization.dylib",
     "/usr/lib/swift/libswift_errno.dylib", "/usr/lib/swift/libswift_stdio.dylib", "/usr/lib/swift/libswift_signal.dylib",
     "/System/Library/Frameworks/ImagePlayground.framework/ImagePlayground",
     "/System/Library/Frameworks/ContactProvider.framework/ContactProvider",
@@ -328,7 +329,7 @@ static RewriteSettings settingsFrom(NSString *data, NSString *compatLibrary) {
 static NSString *adapterOf(const RewriteSettings &s) {
     CC_SHA256_CTX c; CC_SHA256_Init(&c);
     auto add = [&](const std::string &t) { CC_SHA256_Update(&c, t.c_str(), (CC_LONG)t.size() + 1); };
-    add(kEmbeds ? "7" : "6");               // the rules in rewrite.cpp: count up when they change
+    add(kEmbeds ? "9" : "8");               // the rules in rewrite.cpp and the provided libraries: count up when they change
     for (auto *names : {&s.compatExports, &s.forced, &s.splitOverlaySymbols, &s.catalog}) {
         for (auto &n : std::set<std::string>(names->begin(), names->end())) add(n);
         add("");
@@ -448,8 +449,66 @@ static void keep(Change &c, NSString *folder) {
 // The files of an app that change, by relative path. With `embedded`, the binaries load this package's libraries from the app, and
 // it receives the install names of those that have to be there. `again`: the app was patched before, maybe by an older version.
 // `folder`: where to write the changed files at once, or nil to have them in memory. It can be the app itself, if it is a copy.
+// Install names a thin Mach-O loads (LC_LOAD_DYLIB, LC_LOAD_WEAK_DYLIB, LC_REEXPORT_DYLIB, LC_LAZY_LOAD_DYLIB,
+// LC_LOAD_UPWARD_DYLIB). Only load commands are read.
+static std::vector<std::string> loadedLibraries(const Bytes &data) {
+    auto u32 = [&](size_t at) -> uint32_t {
+        if (at + 4 > data.size()) throw std::runtime_error("truncated Mach-O header");
+        return (uint32_t)data[at] | ((uint32_t)data[at + 1] << 8) | ((uint32_t)data[at + 2] << 16) | ((uint32_t)data[at + 3] << 24);
+    };
+    if (u32(0) != 0xfeedfacf) throw std::runtime_error("not a thin arm64 Mach-O");
+    uint32_t ncmds = u32(16);
+    size_t off = 32;
+    std::vector<std::string> out;
+    for (uint32_t i = 0; i < ncmds; i++) {
+        uint32_t cmd = u32(off), size = u32(off + 4);
+        if (size < 8 || off + size > data.size()) throw std::runtime_error("bad load command size");
+        switch (cmd) {
+            case 0xc: case 0x80000018: case 0x8000001f: case 0x20: case 0x80000023: {
+                uint32_t name = u32(off + 8);
+                if (name < 24 || name >= size) throw std::runtime_error("bad library path offset");
+                size_t end = name;
+                while (end < size && data[off + end] != 0) end++;
+                if (end == size) throw std::runtime_error("unterminated library path");
+                out.emplace_back((const char *)data.data() + off + name, end - name);
+                break;
+            }
+            default: break;
+        }
+        off += size;
+    }
+    return out;
+}
+
+// Adds every provided library that the libraries in `names` (or the ones they bring along) themselves load, reading the
+// side-by-side copies in `fromFolder`: embedded EncoreApps16 loads @loader_path/libEncore15.dylib, so both must be put
+// into the app. Without this only the install names moved in app binaries were copied, and embedded libraries loaded a
+// sibling that was never put beside them.
+static void closeOverEmbeddedLibraries(std::set<std::string> &names, NSString *fromFolder) {
+    if (names.empty()) return;
+    names.insert(kCompatName.UTF8String);                 // the others may need it
+    std::set<std::string> provided;
+    std::map<std::string, std::string> byFile;
+    for (const char *p : kProvided) { provided.insert(p); byFile[fileName(p)] = p; }
+    std::vector<std::string> todo(names.begin(), names.end());
+    for (size_t done = 0; done < todo.size(); done++) {
+        NSString *at = [fromFolder stringByAppendingPathComponent:@(fileName(todo[done]).c_str())];
+        if (access(at.fileSystemRepresentation, F_OK) != 0) continue;
+        for (const std::string &dep : loadedLibraries(readFile(at))) {
+            std::string target;
+            if (provided.count(dep)) target = dep;
+            else if (dep.rfind("@loader_path/", 0) == 0 || dep.rfind("@rpath/", 0) == 0) {
+                auto it = byFile.find(dep.substr(dep.rfind('/') + 1));
+                if (it != byFile.end()) target = it->second;
+            }
+            if (!target.empty() && names.insert(target).second) todo.push_back(target);
+        }
+    }
+}
+
 static std::vector<Change> rewriteApp(NSString *app, const RewriteSettings &settings, const Findings &found, ExportSource &exports, bool verbose,
-                                      std::set<std::string> *embedded, bool again = false, NSString *folder = nil) {
+                                      std::set<std::string> *embedded, bool again = false, NSString *folder = nil,
+                                      NSString *fromFolder = kLibraries) {
     std::vector<Change> changes;
     auto changed = [&](NSString *rel, Bytes data, Signing signing) {
         changes.push_back({rel, std::move(data), signing});
@@ -503,7 +562,7 @@ static std::vector<Change> rewriteApp(NSString *app, const RewriteSettings &sett
             } else if (present && !encore_is_encrypted(original)) { signing = signingFor(original); changed(rel, std::move(original), signing); }
         }
     }
-    if (embedded && !embedded->empty()) embedded->insert(kCompatName.UTF8String);       // the others may need it
+    if (embedded) closeOverEmbeddedLibraries(*embedded, fromFolder);
     return changes;
 }
 
@@ -1422,7 +1481,8 @@ int main(int argc, char **argv) {
                 }
                 auto exports = tbds ? encore_tbd_exports(tbds.fileSystemRepresentation) : encore_cache_exports();
                 std::set<std::string> libraries;
-                auto changes = rewriteApp(args[2], settings, found, *exports, true, embed ? &libraries : nullptr, again);
+                auto changes = rewriteApp(args[2], settings, found, *exports, true, embed ? &libraries : nullptr, again, nil,
+                                          embed ? embed : kLibraries);
                 if (moves) relocate(args[2], changes);
                 for (auto &l : libraries) {
                     NSString *name = @(fileName(l).c_str()), *to = [[args[3] stringByAppendingPathComponent:kEmbedded] stringByAppendingPathComponent:name];

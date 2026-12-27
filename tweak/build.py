@@ -12,6 +12,7 @@ import io
 import lzma
 import plistlib
 import shutil
+import struct
 import subprocess
 import sys
 import tarfile
@@ -37,6 +38,20 @@ TIME = 1797984000      # fixed, so the same inputs give the same package
 # jobs name one of iOS's own files (RootHide's tools take every path inside the jailbreak's folder).
 JAILBREAKS = {'iphoneos-arm': (0, '', False, ''), 'iphoneos-arm64': (1, '/var/jb', True, ''), 'iphoneos-arm64e': (2, '', True, '/rootfs')}
 COMPAT = '/usr/lib/EncoreApps16.dylib'
+ADAPTER15 = '/usr/lib/libEncore15.dylib'
+# Every library our patcher treats as one of ours (kProvided in patcher/main.mm), with its embedded load path: an embedded
+# library must find the other ones in its own folder, never under /usr/lib on the system.
+EMBEDDED_PATHS = {
+    '/usr/lib/EncoreApps16.dylib': '@loader_path/EncoreApps16.dylib',
+    '/usr/lib/libEncore15.dylib': '@loader_path/libEncore15.dylib',
+    '/usr/lib/swift/libswiftObservation.dylib': '@loader_path/libswiftObservation.dylib',
+    '/usr/lib/swift/libswiftSynchronization.dylib': '@loader_path/libswiftSynchronization.dylib',
+    '/usr/lib/swift/libswift_errno.dylib': '@loader_path/libswift_errno.dylib',
+    '/usr/lib/swift/libswift_stdio.dylib': '@loader_path/libswift_stdio.dylib',
+    '/usr/lib/swift/libswift_signal.dylib': '@loader_path/libswift_signal.dylib',
+    '/System/Library/Frameworks/ImagePlayground.framework/ImagePlayground': '@loader_path/ImagePlayground',
+    '/System/Library/Frameworks/ContactProvider.framework/ContactProvider': '@loader_path/ContactProvider',
+}
 DATA = 'usr/share/encore-lite/'
 TWEAKS = 'Library/MobileSubstrate/DynamicLibraries/'
 
@@ -95,14 +110,46 @@ def data_files():
     return data
 
 
+LOAD_LIBRARY_COMMANDS = (0xC, 0x80000018, 0x8000001F, 0x20, 0x80000023)   # LC_LOAD_*, LC_REEXPORT, LC_LAZY_LOAD, LC_LOAD_UPWARD
+
+
+def rewrite_loads(data, mapping):
+    """Replace dylib load-command paths in `data` (`mapping`: install name -> new path) inside their existing command
+    sizes, keeping each command's type and every file offset unchanged. Done in Python rather than install_name_tool:
+    install_name_tool refuses libraries whose LC_DYLD_INFO bind/lazy streams live after the symbol/string tables (which
+    happens when adapted streams are relocated to the end of __LINKEDIT) with 'code signature data out of place', while
+    dyld itself only follows the LC_DYLD_INFO offsets. All paths are checked for room before any byte is written."""
+    data = bytearray(data)
+    ncmds, = struct.unpack_from('<I', data, 16)
+    off, count, edits = 32, 0, []
+    for _ in range(ncmds):
+        cmd, size = struct.unpack_from('<II', data, off)
+        if cmd in LOAD_LIBRARY_COMMANDS and size >= 24:
+            string_off, = struct.unpack_from('<I', data, off + 8)
+            end = data.index(b'\0', off + string_off, off + size)
+            path = bytes(data[off + string_off:end]).decode('utf-8')
+            if path in mapping and mapping[path] != path:
+                new = mapping[path].encode('utf-8') + b'\0'
+                room = size - string_off
+                if len(new) > room:
+                    raise ValueError('load command %s -> %s needs %d bytes, command has %d' % (
+                        path, mapping[path], len(new), room))
+                edits.append((off + string_off, room, new))
+                count += 1
+        off += size
+    for start, room, new in edits:
+        data[start:start + room] = new + b'\0' * (room - len(new))
+    return bytes(data), count
+
+
 def side_by_side(library):
-    """A copy that finds EncoreApps16 in its own folder, for the libraries that are copied into apps (rootless)."""
+    """A copy that finds our other libraries in its own folder, for the libraries that are copied into apps (rootless)."""
     out = OUT / 'device/embedded' / library.name
     out.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy(library, out)
-    if COMPAT in subprocess.check_output(['otool', '-L', library], text=True):
-        run('install_name_tool', '-change', COMPAT, '@loader_path/EncoreApps16.dylib', out)
-        run('codesign', '-f', '-s', '-', out)
+    raw, count = rewrite_loads(library.read_bytes(), EMBEDDED_PATHS)
+    out.write_bytes(raw)
+    if count:
+        subprocess.run(['codesign', '-f', '-s', '-', str(out)], check=True)
     return out
 
 
@@ -116,6 +163,7 @@ def components(jailbreak, patcher, installer, launch, store, data):
     build = ROOT / 'build'
     libraries = {
         'usr/lib/EncoreApps16.dylib': build / 'mobile/EncoreApps16.dylib',
+        'usr/lib/libEncore15.dylib': build / 'lib15/libEncore15.dylib',
         'usr/lib/swift/libswiftObservation.dylib': build / 'observation/libswiftObservation.dylib',
         'usr/lib/swift/libswiftSynchronization.dylib': build / 'synchronization/libswiftSynchronization.dylib',
         'usr/lib/swift/libswift_errno.dylib': build / 'swift-darwin/libswift_errno.dylib',

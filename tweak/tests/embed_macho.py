@@ -24,6 +24,7 @@ import rewrite_app as ra  # noqa: E402
 LIBRARIES = ROOT / 'build/tweak/device/embedded'
 FOLDER = 'Frameworks/encore-lite'
 PROVIDED = {'EncoreApps16.dylib': '/usr/lib/EncoreApps16.dylib',
+            'libEncore15.dylib': '/usr/lib/libEncore15.dylib',
             **{n: '/usr/lib/swift/' + n for n in ('libswiftObservation.dylib', 'libswiftSynchronization.dylib', 'libswift_errno.dylib',
                                                   'libswift_stdio.dylib', 'libswift_signal.dylib')},
             **{n: '/System/Library/Frameworks/%s.framework/%s' % (n, n) for n in ('ImagePlayground', 'ContactProvider')}}
@@ -95,6 +96,18 @@ def check(args):
             same += not why
         if 'EncoreApps16.dylib' not in embedded:
             bad.append('EncoreApps16 is not in the app')
+        # Every embedded library's loads into our embedded folder must resolve to a file that was embedded with it
+        # (e.g. embedded EncoreApps16 loads @loader_path/libEncore15.dylib: libEncore15 must have been embedded too).
+        for rel in sorted(ours):
+            data = (d / 'moved' / rel).read_bytes()
+            if data[:4] != b'\xcf\xfa\xed\xfe':
+                continue
+            for c in commands(data)[0]:
+                if isinstance(c, bytes) or c[0] == 0x80000018 or not c[2].startswith('@loader_path/'):
+                    continue
+                target = os.path.normpath(os.path.join(os.path.dirname(rel), c[2][len('@loader_path/'):]))
+                if target not in moved:
+                    bad.append('%s: embedded library loads %s, which is not embedded (%s)' % (rel, c[2], target))
         # What was not rewritten must not ask for a library that a rootless system cannot have.
         for path in ra.macho_files(app):
             rel = str(Path(path).relative_to(app))
